@@ -2,7 +2,7 @@ name: 'Close stale issues'
 on:
   schedule:
     - cron: '30 1 * * *'
-  workflow_dispatch:
+  workflow_dispatch: null
 
 permissions:
   contents: write
@@ -11,12 +11,15 @@ permissions:
 
 jobs:
   stale:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/stale@v9
         with:
-          stale-issue-message: 'This issue is stale because it has been open 30 days with no activity. Remove stale label or comment or this will be closed in 5 days.'
-          close-issue-message: 'This issue was closed because it has been stalled for 5 days with no activity.'
+          stale-issue-message: 'This issue is stale because it has been open 30 days
+            with no activity. Remove stale label or comment or this will be closed
+            in 5 days.'
+          close-issue-message: 'This issue was closed because it has been stalled
+            for 5 days with no activity.'
           exempt-issue-labels: 'awaiting-approval,work-in-progress,planned'
           days-before-issue-stale: 30
           days-before-issue-close: 5
